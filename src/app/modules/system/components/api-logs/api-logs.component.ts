@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit, ViewChild, inject } 
 
 import { MatDialog } from '@angular/material/dialog';
 
+import { FsApi } from '@firestitch/api';
 import { ItemType } from '@firestitch/filter';
 import { FsListComponent, FsListConfig, PaginationStrategy, FsListModule } from '@firestitch/list';
 
@@ -31,11 +32,16 @@ import { FsDateModule } from '@firestitch/date';
 })
 export class ApiLogsComponent implements OnInit {
   private _dialog = inject(MatDialog);
+  private _api = inject(FsApi);
 
 
   @ViewChild(FsListComponent, { static: true })
   public list: FsListComponent;
 
+  /**
+   * Optional override. Left unset, the component reads the framework's own
+   * system/logs/api endpoint.
+   */
   @Input() public loadApiLogs: (data: any) => Observable<{ data: any[]; paging: any }>;
 
   public config: FsListConfig = null;
@@ -76,13 +82,17 @@ export class ApiLogsComponent implements OnInit {
         },
       ],
       fetch: (query) => {
-        Object.assign(query, { });
-
-        return this.loadApiLogs(query)
-          .pipe(
-            map((response: any) => ({ data: response.data, paging: response.paging })),
-          );
+        return this._apiLogsGet(query);
       },
     };
+  }
+
+  private _apiLogsGet(query): Observable<{ data: any[]; paging: any }> {
+    return this.loadApiLogs
+      ? this.loadApiLogs(query)
+      : this._api.get('system/logs/api', query, { key: null })
+        .pipe(
+          map((response: any) => ({ data: response.apiLogs, paging: response.paging })),
+        );
   }
 }

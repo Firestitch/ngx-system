@@ -1,4 +1,6 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Input, ViewChild, inject } from '@angular/core';
+
+import { FsApi } from '@firestitch/api';
 
 import { Observable } from 'rxjs';
 
@@ -11,18 +13,30 @@ import { Observable } from 'rxjs';
     standalone: true,
 })
 export class InfoComponent implements AfterViewInit {
+  private _api = inject(FsApi);
+
 
   @ViewChild('iframe') 
   public iframe: ElementRef;
 
+  /**
+   * Optional override. Left unset, the component reads the framework's own
+   * system/info endpoint.
+   */
   @Input() public load: () => Observable<any>;
 
   public ngAfterViewInit() {
     this._load();
   }
 
+  private _infoGet(): Observable<any> {
+    return this.load
+      ? this.load()
+      : this._api.get('system/info', {}, { key: 'info' });
+  }
+
   private _load() {
-    this.load()
+    this._infoGet()
       .subscribe((info) => {
 
         info += '<style>body { background: transparent; }</style>';

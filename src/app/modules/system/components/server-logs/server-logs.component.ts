@@ -37,6 +37,10 @@ export class ServerLogsComponent implements OnInit {
   @ViewChild(FsListComponent) 
   public list: FsListComponent;
 
+  /**
+   * Optional override. Left unset, the component reads the framework's own
+   * system/logs/server endpoint.
+   */
   @Input() public loadLogs: (data: any) => Observable<{ data: any[], paging: any }>;
 
   @Output() public acknowledgedAll: EventEmitter<void> = new EventEmitter();
@@ -119,12 +123,17 @@ export class ServerLogsComponent implements OnInit {
         },
       ],
       fetch: (query) => {
-        return this._api
-          .get('system/logs/server', query, { key: null })
-          .pipe(
-            map((response: any) => ({ data: response.logs, paging: response.paging })),
-          );
+        return this._logsGet(query);
       },
     };
+  }
+
+  private _logsGet(query): Observable<{ data: any[], paging: any }> {
+    return this.loadLogs
+      ? this.loadLogs(query)
+      : this._api.get('system/logs/server', query, { key: null })
+        .pipe(
+          map((response: any) => ({ data: response.logs, paging: response.paging })),
+        );
   }
 }

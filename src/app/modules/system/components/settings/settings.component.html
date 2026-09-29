@@ -220,8 +220,8 @@
             <fs-file-picker
               [allowRemove]="true"
               [allowDownload]="true"
-              (select)="fileSelect.emit({ setting: setting, file: $event.file })"
-              (remove)="fileRemove.emit(setting)"
+              (select)="selectFile(setting, $event.file)"
+              (remove)="removeFile(setting)"
               [url]="setting.value">
               <div fsFileLabel>
                 {{ setting.label }}

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnInit, inject } from '@angular/core';
 
 import { FsClipboard } from '@firestitch/clipboard';
 import { MatDialog } from '@angular/material/dialog';
@@ -8,6 +8,7 @@ import { FsPrompt } from '@firestitch/prompt';
 
 import { Observable } from 'rxjs';
 
+import { SettingData } from '../../data';
 import { SettingInterfaceType } from '../../enums';
 import { MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle } from '@angular/material/expansion';
 import { MatIconButton, MatButton } from '@angular/material/button';
@@ -63,23 +64,26 @@ export class SettingsComponent implements OnInit {
   private _clipboard = inject(FsClipboard);
   private _prompt = inject(FsPrompt);
   private _dialog = inject(MatDialog);
+  private _settingData = inject(SettingData);
   private _cdRef = inject(ChangeDetectorRef);
 
 
+  /**
+   * Optional overrides. The settings endpoints ship with the framework at a fixed
+   * path (system/settings), so when one of these is left unset the component calls
+   * that endpoint itself through SettingData and a consumer has to pass nothing.
+   */
   @Input() public loadSettings: (query) => Observable<any[]>;
-  @Input() public save: (data: any, group: string) => Observable<any>;
-
-  @Output() public fileRemove = new EventEmitter();
-  @Output() public fileSelect = new EventEmitter<{ setting: any, file: Blob }>();
+  @Input() public save: (group: string, values: Record<string, any>) => Observable<any>;
+  @Input() public fileUpload: (setting, file: Blob) => Observable<any>;
+  @Input() public fileDelete: (setting) => Observable<any>;
 
   public groupedSettings = [];
   public groups = [];
   public SettingInterfaceType = SettingInterfaceType;
 
   public ngOnInit(): void {
-    this.loadSettings({
-      visible: true,
-    })
+    this._loadSettings({ visible: true })
       .subscribe((settings) => {
         settings = settings
           .filter((setting) => {
@@ -185,9 +189,56 @@ export class SettingsComponent implements OnInit {
       return (result[value.name] = value.value, result);
     }, {});
 
-    this.save(group, values)
+    this._save(group, values)
       .subscribe(() => {
         this._message.success('Changes Saved');
       });
+  }
+
+  /**
+   * The X on a file setting. Persisted on its own because the bulk save deliberately
+   * skips file settings — they have their own endpoint, and without this the field
+   * only cleared on screen while the file stayed.
+   */
+  public removeFile(setting): void {
+    this._fileDelete(setting)
+      .subscribe((updated) => {
+        setting.value = updated?.value ?? '';
+        this._message.success('Changes Saved');
+        this._cdRef.markForCheck();
+      });
+  }
+
+  public selectFile(setting, file: Blob): void {
+    this._fileUpload(setting, file)
+      .subscribe((updated) => {
+        setting.value = updated?.value ?? setting.value;
+        this._message.success('Changes Saved');
+        this._cdRef.markForCheck();
+      });
+  }
+
+  private _loadSettings(query): Observable<any[]> {
+    return this.loadSettings
+      ? this.loadSettings(query)
+      : this._settingData.gets(query);
+  }
+
+  private _save(group: string, values: Record<string, any>): Observable<any> {
+    return this.save
+      ? this.save(group, values)
+      : this._settingData.bulk({ group, values });
+  }
+
+  private _fileUpload(setting, file: Blob): Observable<any> {
+    return this.fileUpload
+      ? this.fileUpload(setting, file)
+      : this._settingData.fileUpload(setting.id, { file });
+  }
+
+  private _fileDelete(setting): Observable<any> {
+    return this.fileDelete
+      ? this.fileDelete(setting)
+      : this._settingData.fileDelete(setting.id);
   }
 }
