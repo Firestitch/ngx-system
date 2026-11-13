@@ -23,6 +23,7 @@ import { MatOption } from '@angular/material/core';
 import { FsDatePickerModule } from '@firestitch/datepicker';
 import { FsColorPickerModule } from '@firestitch/colorpicker';
 import { FsFileModule } from '@firestitch/file';
+import { FsLabelModule } from '@firestitch/label';
 import { KeyNameValuePipe } from '../../pipes/key-name-value.pipe';
 import { LinkifyPipe } from '../../pipes/linkify.pipe';
 import { SettingInstructionsComponent } from '../setting-instructions/setting-instructions.component';
@@ -54,6 +55,7 @@ import { SettingInstructionsComponent } from '../setting-instructions/setting-in
         FsDatePickerModule,
         FsColorPickerModule,
         FsFileModule,
+        FsLabelModule,
         MatButton,
         KeyNameValuePipe,
         LinkifyPipe,

@@ -216,6 +216,19 @@
               </mat-hint>
             </mat-form-field>
           }
+          @if (setting.interfaceType===SettingInterfaceType.Static) {
+            <fs-label-field>
+              <fs-label>
+                {{ setting.label }}
+              </fs-label>
+              {{ setting.value }}
+              @if (setting.instruction) {
+                <fs-label-message
+                  [innerHTML]="setting.instruction | linkify">
+                </fs-label-message>
+              }
+            </fs-label-field>
+          }
           @if (setting.interfaceType===SettingInterfaceType.File) {
             <fs-file-picker
               [allowRemove]="true"
