@@ -1,5 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { FsMessage } from '@firestitch/message';
+import {
+  Setting, SettingInterfaceType, SettingRuleAction, SettingRuleCondition,
+} from '@firestitch/package';
 import { of } from 'rxjs';
 import { SettingsComponent as SettingsComponent_1 } from '../../../../src/app/modules/system/components/settings/settings.component';
 
@@ -48,7 +51,8 @@ export class SettingsComponent {
       {"label":"API Key","group":"SMTP","values":null,"interfaceType":"I","instruction":"","id":21,"name":"SMTP_API_KEY","value":"xxxxxxxxxxxxx"},
       {"label":"Date","group":"Date","values":null,"interfaceType":"A","instruction":"","id":21,"name":"DATE","value":""},
       {"label":"File","group":"File","interfaceType":"F","instruction":"Png's are only supported","id":21,"name":"DATE","value":"https://cdn.hipwallpaper.com/i/30/77/AKPMDF.jpg"},
-      {"label":"Time","group":"Date","interfaceType":"M","instruction":"","id":22,"name":"TIME","value":""}
+      {"label":"Time","group":"Date","interfaceType":"M","instruction":"","id":22,"name":"TIME","value":""},
+      ...this.getIpLookupSettings(),
     ]);
   }
 
@@ -94,6 +98,55 @@ export class SettingsComponent {
       '- Rotating a secret takes effect immediately and signs out every active session.',
       '- Quotas and pricing are documented at https://developers.google.com/identity/protocols/oauth2.',
     ].join('\n');
+  }
+
+  /**
+   * Show-when rules: the service only appears once lookups are enabled, and the key
+   * only once the service that needs it is chosen. Switching Enabled shows and hides
+   * them straight away, before anything is saved.
+   */
+  public getIpLookupSettings(): Setting[] {
+    const enabled: SettingRuleCondition = { setting: 'ipLookupEnabled', in: ['1'] };
+
+    return [
+      {
+        label: 'Enabled',
+        group: 'IP Lookup',
+        values: { '0': 'Disabled', '1': 'Enabled' },
+        interfaceType: SettingInterfaceType.Select,
+        instruction: 'Look up visitor IP addresses with the service below',
+        id: 300,
+        name: 'ipLookupEnabled',
+        value: '0',
+      },
+      {
+        label: 'Service',
+        group: 'IP Lookup',
+        values: { vpnApi: 'VPN API (vpnapi.io)' },
+        interfaceType: SettingInterfaceType.Select,
+        instruction: '',
+        id: 301,
+        name: 'ipLookupService',
+        value: 'vpnApi',
+        rules: [{ action: SettingRuleAction.Show, when: enabled }],
+      },
+      {
+        label: 'VPN API Key',
+        group: 'IP Lookup',
+        values: null,
+        interfaceType: SettingInterfaceType.InputBox,
+        instruction: 'The API key from your vpnapi.io account',
+        id: 302,
+        name: 'vpnApiKey',
+        value: '',
+        rules: [{
+          action: SettingRuleAction.Show,
+          when: {
+            allOf: [enabled, { setting: 'ipLookupService', in: ['vpnApi'] }],
+          },
+        }],
+      },
+    ];
   }
 
   public getAwsRegionValues() {

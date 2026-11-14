@@ -1,5 +1,5 @@
 <mat-accordion>
-  @for (group of groups; track group) {
+  @for (group of shownGroups(); track group) {
     <mat-expansion-panel
       hideToggle
       >
@@ -14,7 +14,7 @@
                 type="button"
                 [matTooltip]="'Export ' + (group || 'General') + ' Settings'"
                 mat-icon-button
-                (click)="export($event, groupedSettings[group])">
+                (click)="export($event, groupedSettings()[group])">
                 <mat-icon>
                   cloud_download
                 </mat-icon>
@@ -32,7 +32,7 @@
           </div>
         </mat-panel-title>
       </mat-expansion-panel-header>
-      @for (setting of groupedSettings[group]; track setting) {
+      @for (setting of shownSettings()[group]; track setting) {
         <div
           hideToggle
           class="setting"
@@ -46,7 +46,8 @@
               </mat-label>
               <input
                 matInput
-                [(ngModel)]="setting.value"
+                [ngModel]="setting.value"
+                (ngModelChange)="changeValue(setting, $event)"
                 [name]="'setting' + setting.id">
               @if (setting.instructions) {
                 <button
@@ -74,7 +75,8 @@
               </mat-label>
               <textarea
                 matInput
-                [(ngModel)]="setting.value"
+                [ngModel]="setting.value"
+                (ngModelChange)="changeValue(setting, $event)"
                 [name]="'setting' + setting.id">
               </textarea>
               @if (setting.instructions) {
@@ -102,7 +104,8 @@
                 {{ setting.label }}
               </mat-label>
               <mat-select
-                [(ngModel)]="setting.value"
+                [ngModel]="setting.value"
+                (ngModelChange)="changeValue(setting, $event)"
                 [multiple]="setting.interfaceType===SettingInterfaceType.SelectMultiple"
                 [name]="'setting' + setting.id">
                 @for (item of setting.values | keyNameValue; track item) {
@@ -139,7 +142,8 @@
               <input
                 matInput
                 fsDatePicker
-                [(ngModel)]="setting.value"
+                [ngModel]="setting.value"
+                (ngModelChange)="changeValue(setting, $event)"
                 [name]="'setting' + setting.id">
               @if (setting.instructions) {
                 <button
@@ -168,7 +172,8 @@
               <input
                 matInput
                 fsColorPicker
-                [(ngModel)]="setting.value"
+                [ngModel]="setting.value"
+                (ngModelChange)="changeValue(setting, $event)"
                 [name]="'setting' + setting.id">
               @if (setting.instructions) {
                 <button
@@ -197,7 +202,8 @@
               <input
                 matInput
                 fsTimePicker
-                [(ngModel)]="setting.value"
+                [ngModel]="setting.value"
+                (ngModelChange)="changeValue(setting, $event)"
                 [name]="'setting' + setting.id">
               @if (setting.instructions) {
                 <button
