@@ -4,9 +4,13 @@ import {
 
 import { MAT_DIALOG_DATA, MatDialogTitle, MatDialogContent, MatDialogActions, MatDialogClose } from '@angular/material/dialog';
 
-import { CronProcessStates, CronStates } from '../../consts';
+import { FsChipModule } from '@firestitch/chip';
+
+import { CronDisabledScopes, CronProcessStates, CronStates } from '../../consts';
 import { CronData } from '../../data/cron.data';
+import { indexByValue } from '../../helpers/index-by-value';
 import { indexNameValue } from '../../helpers/index-name-value';
+import { isCronStateShown } from '../../helpers/is-cron-state-shown';
 import { FsSkeletonModule } from '@firestitch/skeleton';
 import { FsDialogModule } from '@firestitch/dialog';
 import { CdkScrollable } from '@angular/cdk/scrolling';
@@ -37,6 +41,7 @@ import { MatButton } from '@angular/material/button';
         MatDialogActions,
         MatButton,
         MatDialogClose,
+        FsChipModule,
     ],
 })
 export class CronComponent implements OnInit {
@@ -44,7 +49,9 @@ export class CronComponent implements OnInit {
   public cron;
   public tabIndex = 0;
   public CronStates = indexNameValue(CronStates);
+  public CronDisabledScopes = indexByValue(CronDisabledScopes);
   public CronProcessStates = indexNameValue(CronProcessStates);
+  public isCronStateShown = isCronStateShown;
 
   public cronActions;
   

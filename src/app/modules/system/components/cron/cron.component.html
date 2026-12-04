@@ -13,7 +13,21 @@
             <fs-label>
               Status
             </fs-label>
-            {{ CronStates[cron.state] }}
+            @let disabledScope = CronDisabledScopes[cron.disabledScope];
+            <div class="fs-row.gap-xs">
+              @if (isCronStateShown(cron)) {
+                <span>
+                  {{ CronStates[cron.state] }}
+                </span>
+              }
+              @if (disabledScope) {
+                <fs-chip
+                    size="small"
+                    [backgroundColor]="disabledScope.background">
+                  {{ disabledScope.name }}
+                </fs-chip>
+              }
+            </div>
           </fs-label-field>
           @if (cron.cronSetting) {
             <fs-label-field>

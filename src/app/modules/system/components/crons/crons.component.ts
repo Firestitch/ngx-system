@@ -16,10 +16,14 @@ import { filter, map, switchMap, take, takeUntil, tap } from 'rxjs/operators';
 
 import { differenceInSeconds } from 'date-fns';
 
-import { CronProcessStates, CronStates } from '../../consts';
+import { FsChipModule } from '@firestitch/chip';
+
+import { CronDisabledScopes, CronProcessStates, CronStates } from '../../consts';
 import { CronData } from '../../data/cron.data';
-import { CronState } from '../../enums';
+import { CronDisabledScope, CronState } from '../../enums';
+import { indexByValue } from '../../helpers/index-by-value';
 import { indexNameValue } from '../../helpers/index-name-value';
+import { isCronStateShown } from '../../helpers/is-cron-state-shown';
 import { CronComponent } from '../cron/cron.component';
 import { FsPopoverModule } from '@firestitch/popover';
 import { NgTemplateOutlet } from '@angular/common';
@@ -37,6 +41,7 @@ import { CronNextRunComponent } from '../cron-next-run/cron-next-run.component';
         FsPopoverModule,
         NgTemplateOutlet,
         FsDateModule,
+        FsChipModule,
         CronNextRunComponent,
     ],
 })
@@ -46,8 +51,10 @@ export class CronsComponent implements OnInit, OnDestroy {
 
   public config: FsListConfig = null;
   public CronStates = indexNameValue(CronStates);
+  public CronDisabledScopes = indexByValue(CronDisabledScopes);
   public CronProcessStates = indexNameValue(CronProcessStates);
   public CronState = CronState;
+  public isCronStateShown = isCronStateShown;
 
   private _destroy$ = new Subject();
   private _cronData = inject(CronData);
@@ -85,7 +92,7 @@ export class CronsComponent implements OnInit, OnDestroy {
         },
         label: 'Queue',
         show: (cron) => {
-          return cron.state === CronState.Idle || cron.state === CronState.Failed;
+          return this._isStartable(cron);
         },
       },
       {
@@ -99,7 +106,7 @@ export class CronsComponent implements OnInit, OnDestroy {
         },
         label: 'Run',
         show: (cron) => {
-          return cron.state === CronState.Idle || cron.state === CronState.Failed;
+          return this._isStartable(cron);
         },
       },
       {
@@ -269,6 +276,12 @@ export class CronsComponent implements OnInit, OnDestroy {
 
     return this._cronData.bulk(action, processes);
   };
+
+  // Nothing starts while the system cron is off: a queued cron would only wait for it
+  private _isStartable(cron): boolean {
+    return (cron.state === CronState.Idle || cron.state === CronState.Failed) &&
+      cron.disabledScope !== CronDisabledScope.System;
+  }
 
   private _configList(): void {
     this.config = {

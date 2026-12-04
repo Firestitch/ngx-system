@@ -21,42 +21,56 @@
     <ng-template
       fs-list-cell
       let-row="row">
-      @if (row.host || row.processId) {
-        <fs-popover
-          [maxWidth]="null"
-          [template]="statusPopover"
-          [indication]="true"
-          size="small">
-          <ng-container *ngTemplateOutlet="status"></ng-container>
-        </fs-popover>
-        <ng-template #statusPopover>
-          @if (row.host) {
-            <div>
-              Host: {{ row.host }}
-            </div>
-          }
-          @if (row.processId) {
-            <div>
-              Process ID: {{ row.processId }}
-            </div>
-          }
-          @if (row.processState) {
-            <div>
-              Process State: {{ CronProcessStates[row.processState] }}
-            </div>
-          }
-        </ng-template>
-      } @else {
-        {{ CronStates[row.state] }}
-      }
-      <ng-template #status>
-        {{ CronStates[row.state] }}
-      </ng-template>
-      @if (row.state === CronState.Running) {
-        <div class="small">
-          Duration: {{ row.runningDuration | fsDateDuration: { hours: true, minutes: true, seconds: true } }}
-        </div>
-      }
+      @let disabledScope = CronDisabledScopes[row.disabledScope];
+      <div class="fs-column.align-center.gap-xs">
+        @if (isCronStateShown(row)) {
+          <div>
+            @if (row.host || row.processId) {
+              <fs-popover
+                [maxWidth]="null"
+                [template]="statusPopover"
+                [indication]="true"
+                size="small">
+                <ng-container *ngTemplateOutlet="status"></ng-container>
+              </fs-popover>
+              <ng-template #statusPopover>
+                @if (row.host) {
+                  <div>
+                    Host: {{ row.host }}
+                  </div>
+                }
+                @if (row.processId) {
+                  <div>
+                    Process ID: {{ row.processId }}
+                  </div>
+                }
+                @if (row.processState) {
+                  <div>
+                    Process State: {{ CronProcessStates[row.processState] }}
+                  </div>
+                }
+              </ng-template>
+            } @else {
+              {{ CronStates[row.state] }}
+            }
+            <ng-template #status>
+              {{ CronStates[row.state] }}
+            </ng-template>
+            @if (row.state === CronState.Running) {
+              <div class="small">
+                Duration: {{ row.runningDuration | fsDateDuration: { hours: true, minutes: true, seconds: true } }}
+              </div>
+            }
+          </div>
+        }
+        @if (disabledScope) {
+          <fs-chip
+              size="small"
+              [backgroundColor]="disabledScope.background">
+            {{ disabledScope.name }}
+          </fs-chip>
+        }
+      </div>
     </ng-template>
   </fs-list-column>
   <fs-list-column>
@@ -97,7 +111,7 @@
     <ng-template
       fs-list-cell
       let-row="row">
-      @if (row.state !== CronState.Disabled) {
+      @if (!row.disabledScope && row.state !== CronState.Disabled) {
         <app-next-run [cron]="row"></app-next-run>
       }
     </ng-template>

@@ -1,4 +1,5 @@
 export * from './api-log-states.const';
+export * from './cron-disabled-scopes.const';
 export * from './cron-log-states.const';
 export * from './cron-process-states.const';
 export * from './cron-states.const';
