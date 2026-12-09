@@ -85,6 +85,7 @@ export class CronLogsComponent implements OnInit {
         query = {
           ...query,
           cronId: this.cron.id,
+          processes: true,
         };
 
         return this._cronData.cronLogGets(query, {

@@ -29,6 +29,47 @@
         </div>
       </fs-label-field>
     }
+    @if (cronLog.processes?.length) {
+      <fs-label-field>
+        <fs-label>
+          Processes
+        </fs-label>
+        <fs-list [config]="processListConfig">
+          <fs-list-column title="Name">
+            <ng-template
+              fs-list-cell
+              let-row="row">
+              <a (click)="processOpen(row)">
+                {{ row.name }}
+              </a>
+            </ng-template>
+          </fs-list-column>
+          <fs-list-column title="Status">
+            <ng-template
+              fs-list-cell
+              let-row="row">
+              {{ ProcessStates[row.state] }}
+            </ng-template>
+          </fs-list-column>
+          <fs-list-column
+            title="Duration"
+            align="right">
+            <ng-template
+              fs-list-cell
+              let-row="row">
+              {{ row.duration | fsDateDuration: { hours: true, minutes: true, seconds: true } }}
+            </ng-template>
+          </fs-list-column>
+          <fs-list-column title="Message">
+            <ng-template
+              fs-list-cell
+              let-row="row">
+              {{ row.message }}
+            </ng-template>
+          </fs-list-column>
+        </fs-list>
+      </fs-label-field>
+    }
   </mat-dialog-content>
   <mat-dialog-actions>
     <button
