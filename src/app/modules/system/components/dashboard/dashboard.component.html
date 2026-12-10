@@ -41,9 +41,15 @@
       </fs-label-field>
       <fs-label-field>
         <fs-label>
+          Environment
+        </fs-label>
+        {{ dashboard.environment }}
+      </fs-label-field>
+      <fs-label-field>
+        <fs-label>
           Notification Recipients
         </fs-label>
-        {{ dashboard.notifyRecipients.join(', ') }}
+        {{ dashboard.notifyRecipients.join(', ') || 'None' }}
       </fs-label-field>
     </div>
     <div>
