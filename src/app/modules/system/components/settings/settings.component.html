@@ -45,10 +45,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </mat-label>
@@ -82,10 +91,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </mat-label>
@@ -120,10 +138,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </mat-label>
@@ -164,10 +191,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </mat-label>
@@ -202,10 +238,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </mat-label>
@@ -240,10 +285,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </mat-label>
@@ -276,10 +330,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
               </fs-label>
@@ -302,10 +365,19 @@
                 {{ setting.label }}
                 @if (setting.secret) {
                   <fs-chip
-                      class="secret-chip"
+                      class="label-chip"
                       [size]="'tiny'"
                       [icon]="'key'">
                     Secret
+                  </fs-chip>
+                }
+                @if (setting.environmentEnforced) {
+                  <fs-chip
+                      class="label-chip"
+                      matTooltip="Stays in the environment it was saved in. When the database is copied to another environment, such as production to staging, this value isn't brought over: it's cleared there and has to be entered again."
+                      [size]="'tiny'"
+                      [icon]="'lock'">
+                    Environment lock
                   </fs-chip>
                 }
                 @if (setting.instructions) {

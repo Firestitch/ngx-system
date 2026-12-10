@@ -20,4 +20,7 @@ export interface Setting {
   rules?: SettingRule[];
   // A key, password or token: sent masked, and marked on the settings screen with a key chip
   secret?: boolean;
+  // Stays in the environment it was saved in (cleared on a copy of another
+  // environment's database): marked on the settings screen with an Environment lock chip
+  environmentEnforced?: boolean;
 }
