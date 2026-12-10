@@ -26,6 +26,7 @@ import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { MatTooltip } from '@angular/material/tooltip';
 
+import { FsChipModule } from '@firestitch/chip';
 import { FsClipboard } from '@firestitch/clipboard';
 import { FsColorPickerModule } from '@firestitch/colorpicker';
 import { parse } from '@firestitch/date';
@@ -76,6 +77,7 @@ import { SettingInstructionsComponent } from '../setting-instructions/setting-in
     FsColorPickerModule,
     FsFileModule,
     FsLabelModule,
+    FsChipModule,
     MatButton,
     KeyNameValuePipe,
     LinkifyPipe,

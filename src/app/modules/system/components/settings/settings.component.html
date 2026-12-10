@@ -43,6 +43,14 @@
               >
               <mat-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </mat-label>
               <input
                 matInput
@@ -72,6 +80,14 @@
               >
               <mat-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </mat-label>
               <textarea
                 matInput
@@ -102,6 +118,14 @@
               >
               <mat-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </mat-label>
               <mat-select
                 [ngModel]="setting.value"
@@ -138,6 +162,14 @@
               >
               <mat-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </mat-label>
               <input
                 matInput
@@ -168,6 +200,14 @@
               >
               <mat-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </mat-label>
               <input
                 matInput
@@ -198,6 +238,14 @@
               >
               <mat-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </mat-label>
               <input
                 matInput
@@ -226,6 +274,14 @@
             <fs-label-field>
               <fs-label>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
               </fs-label>
               {{ setting.value }}
               @if (setting.instruction) {
@@ -244,6 +300,14 @@
               [url]="setting.value">
               <div fsFileLabel>
                 {{ setting.label }}
+                @if (setting.secret) {
+                  <fs-chip
+                      class="secret-chip"
+                      [size]="'tiny'"
+                      [icon]="'key'">
+                    Secret
+                  </fs-chip>
+                }
                 @if (setting.instructions) {
                   <button
                     type="button"

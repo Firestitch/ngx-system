@@ -6,6 +6,13 @@
   width: 100%;
 }
 
+// Beside the label, on its line: a chip lays itself out as a block of its own
+.secret-chip {
+  display: inline-flex;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
 .title-row {
   flex-direction: row;
   box-sizing: border-box;

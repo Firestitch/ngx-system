@@ -18,4 +18,6 @@ export interface Setting {
   // Long-form setup steps, in markdown, opened from the field's help icon
   instructions?: string;
   rules?: SettingRule[];
+  // A key, password or token: sent masked, and marked on the settings screen with a key chip
+  secret?: boolean;
 }
