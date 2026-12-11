@@ -22,5 +22,5 @@ export interface Setting {
   secret?: boolean;
   // Stays in the environment it was saved in (cleared on a copy of another
   // environment's database): marked on the settings screen with an Environment lock chip
-  environmentEnforced?: boolean;
+  environmentLock?: boolean;
 }
