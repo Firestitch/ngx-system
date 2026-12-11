@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, OnDestroy, OnInit, ViewChil
 import { MatDialog } from '@angular/material/dialog';
 
 import { FsApi, RequestMethod, StreamEventData } from '@firestitch/api';
-import { parse, FsDateModule } from '@firestitch/date';
+import { FsDateModule, parse } from '@firestitch/date';
 import { ItemType } from '@firestitch/filter';
 import { FsListActionSelected, FsListComponent, FsListConfig, FsListModule } from '@firestitch/list';
 import { FsMessage } from '@firestitch/message';
@@ -18,16 +18,16 @@ import { differenceInSeconds } from 'date-fns';
 
 import { FsChipModule } from '@firestitch/chip';
 
+import { NgTemplateOutlet } from '@angular/common';
+import { FsPopoverModule } from '@firestitch/popover';
 import { CronDisabledScopes, CronProcessStates, CronStates } from '../../consts';
 import { CronData } from '../../data/cron.data';
 import { CronDisabledScope, CronState } from '../../enums';
 import { indexByValue } from '../../helpers/index-by-value';
 import { indexNameValue } from '../../helpers/index-name-value';
 import { isCronStateShown } from '../../helpers/is-cron-state-shown';
-import { CronComponent } from '../cron/cron.component';
-import { FsPopoverModule } from '@firestitch/popover';
-import { NgTemplateOutlet } from '@angular/common';
 import { CronNextRunComponent } from '../cron-next-run/cron-next-run.component';
+import { CronComponent } from '../cron/cron.component';
 
 
 @Component({
@@ -286,6 +286,9 @@ export class CronsComponent implements OnInit, OnDestroy {
   private _configList(): void {
     this.config = {
       paging: false,
+      autoReload: {
+        seconds: 30,
+      },
       filters: [
         {
           type: ItemType.Keyword,
